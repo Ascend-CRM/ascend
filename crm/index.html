@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ascend CRM | Every Lead, Text and Job in One Place</title>
+<meta name="description" content="Stop piecing together disconnected tools. Your leads, conversations, pipeline, bookings, reviews, and follow-up all work together in one system, so more leads turn into booked jobs.">
+<link rel="canonical" href="https://www.ascendcrm.io/crm">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ascend CRM">
+<meta property="og:title" content="Ascend CRM | Every Lead, Text and Job in One Place">
+<meta property="og:description" content="Stop piecing together disconnected tools. Your leads, conversations, pipeline, bookings, reviews, and follow-up all work together in one system, so more leads turn into booked jobs.">
+<meta property="og:url" content="https://www.ascendcrm.io/crm">
+<meta name="theme-color" content="#07092E">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+</head>
+<body class="hide-tbd" data-page="crm">
+
+<!-- Icon sprite and scenery (Ascend Sites: include once, in the header block) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="ascG" x1="0" x2="1"><stop offset="0" stop-color="#10D9CF"/><stop offset="1" stop-color="#448DE5"/></linearGradient>
+    <filter id="ascGlow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  </defs>
+  <symbol id="sc" viewBox="0 0 400 500" preserveAspectRatio="xMidYMax slice">
+    <circle cx="280" cy="150" r="70" fill="#448DE5" opacity=".18"/>
+    <path d="M0 380 L60 340 L110 360 L170 300 L230 340 L290 280 L350 320 L400 290 L400 500 L0 500Z" fill="#1A2790" opacity=".55"/>
+    <path d="M0 420 L80 390 L150 410 L220 370 L300 400 L360 375 L400 390 L400 500 L0 500Z" fill="#0E1560" opacity=".9"/>
+    <path d="M0 470 L90 450 L180 465 L270 440 L400 455 L400 500 L0 500Z" fill="#080B38"/>
+    <path d="M0 455 C 120 440, 180 400, 250 360 S 360 290, 400 270" fill="none" stroke="url(#ascG)" stroke-width="2" opacity=".75"/>
+  </symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-hvac" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="9" cy="12" r="3"/><path d="M9 9v6M6 12h6M15 10h3M15 14h3"/></symbol>
+  <symbol id="i-plumb" viewBox="0 0 24 24"><path d="M4 7h7v4h5a3 3 0 013 3v5"/><path d="M4 4v6M19 19h-3"/><path d="M19 22c-1.1 0-2-.8-2-1.8 0-1 2-3.2 2-3.2s2 2.2 2 3.2c0 1-.9 1.8-2 1.8z"/></symbol>
+  <symbol id="i-roof" viewBox="0 0 24 24"><path d="M2 13L12 5l10 8"/><path d="M5 11l7-5.5L19 11"/><path d="M7 9v-3h2v1.5"/><path d="M5 13v7h14v-7"/></symbol>
+  <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l8-8"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="8" width="8" height="11" rx="4"/><path d="M12 8V5M9 5l1.5 2M15 5l-1.5 2M8 12H4M20 12h-4M8 16l-3 2M16 16l3 2M8 10L5 8M16 10l3-2"/></symbol>
+  <symbol id="i-pool" viewBox="0 0 24 24"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M8 13V5a2 2 0 014 0M16 13V5a2 2 0 00-4 0M8 9h8"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6z"/><path d="M11 7L3 15l3 3 8-8"/><path d="M14 4l2-2"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8M8 13h5"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.6 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-loop" viewBox="0 0 24 24"><path d="M4 12a8 8 0 0114-5.3M20 12a8 8 0 01-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></symbol>
+  <symbol id="i-form" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
+  <symbol id="i-call" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></symbol>
+  <symbol id="i-pipe" viewBox="0 0 24 24"><path d="M4 6h4v12H4zM10 6h4v8h-4zM16 6h4v5h-4z"/></symbol>
+  <symbol id="i-auto" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M3 12h3M18 12h3M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+  <symbol id="i-followup" viewBox="0 0 24 24"><!-- Lucide "send", ISC license --><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></symbol>
+  <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l3 3v3h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-7 8-7s7 2.5 8 7"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.6"/><path d="M2.5 20c.8-3.8 3.5-6 6.5-6s5.7 2.2 6.5 6M15 14.2c2.8-.4 5.6 1.4 6.5 5.3"/></symbol>
+</svg>
+
+<div class="asc" id="top">
+
+<!-- ===== HEADER (Ascend Sites: header block) ===== -->
+<header class="asc-nav" id="ascNav">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Ascend CRM home"><img src="/assets/img/logo.webp" alt="Ascend CRM" width="149" height="29"></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/" data-v="home">Home</a></li>
+        <li><a href="/crm" data-v="crm">CRM</a></li>
+        <li><a href="/meta-ads" data-v="meta">Meta Ads</a></li>
+        <li><a href="/websites" data-v="websites">Websites</a></li>
+        <li><a href="/about" data-v="about">About</a></li>
+      </ul>
+      <div class="m-cta"><a class="btn btn-primary" href="/book-strategy-call">Book a free strategy call</a><a class="m-login" href="https://login.ascendcrm.io">Client login</a></div>
+    </nav>
+    <div class="right">
+      <a class="login" href="https://login.ascendcrm.io">Login</a>
+      <a class="btn btn-primary" href="/book-strategy-call">Book a free strategy call</a>
+      <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" id="ascMenu"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main class="view" id="v-crm" data-title="CRM">
+  <section class="phero">
+    <div class="wrap">
+      <div class="crumb"><a href="/">Home</a><span>/</span><span>CRM</span></div>
+      <div class="split">
+        <div>
+          <span class="eyebrow rise">Ascend CRM</span>
+          <h1 class="rise d1">Every lead, every text, every job. <em class="it">One place.</em></h1>
+          <p class="lede rise d2" style="margin-top:24px">Stop piecing together disconnected tools. Your leads, conversations, pipeline, bookings, reviews, and follow-up all work together in one system, so more leads turn into booked jobs.</p>
+          <div class="actions rise d3"><a class="btn btn-primary" href="/book-strategy-call">Book a free strategy call <span class="arr">→</span></a><a class="btn btn-ghost" href="#crm-features">See what’s inside</a></div>
+        </div>
+        <div class="dash rise d2" aria-label="Sample CRM dashboard">
+          <div class="top"><b>Today · Summit Ridge H&amp;A</b><span class="tag">SAMPLE DATA</span></div>
+          <div class="kpis">
+            <div><small>New leads</small><b>12</b></div>
+            <div><small>Avg reply</small><b>5s</b></div>
+            <div><small>Booked</small><b>7</b></div>
+          </div>
+          <div class="conv">
+            <div class="row"><span class="av">DR</span><div><b>Dana R. · Furnace repair</b><span>Auto text sent <span class="typing"><i></i><i></i><i></i></span></span></div><span class="tag">NEW</span></div>
+            <div class="row"><span class="av">MT</span><div><b>Mike T. · AC tune-up</b><span>Thu 9:00 AM, reminder set</span></div><span class="tag b">BOOKED</span></div>
+            <div class="row"><span class="av">PS</span><div><b>Priya S. · Water heater</b><span>Review request sent</span></div><span class="tag g">WON</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="background:#07092E">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow">The real problem</span><h2>It’s not your marketing. <em class="it">It’s the system behind it.</em></h2><p class="lede">Most service businesses don’t lose leads because of marketing alone. A lead comes in, nobody answers fast enough, and the job goes to someone else.</p></div>
+      <div class="leaks rv">
+        <div><b>Slow follow-up</b><p>The longer it takes to respond, the more likely they choose someone else.</p></div>
+        <div><b>Disconnected tools</b><p>Your leads, texts, calendar, and reporting don’t talk to each other.</p></div>
+        <div><b>Leads slipping away</b><p>Missed calls and untracked leads quietly turn into lost jobs.</p></div>
+        <div><b>No clear view</b><p>You can’t see where leads came from, who followed up, or what’s working.</p></div>
+      </div>
+      <p class="leaks-fix rv">Ascend CRM fixes <em>the system behind the sale.</em></p>
+    </div>
+  </section>
+
+  <section class="has-topo" style="background:#0A0D3E">
+    <div class="topo topo-corner" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="head center rv"><span class="eyebrow">How it flows</span><h2>From new lead to closed job, <em class="it">on autopilot.</em></h2></div>
+      <ol class="flow rv">
+        <span class="pulse" aria-hidden="true"></span>
+        <li><b>Lead comes in</b>Form, call, chat, or ad</li>
+        <li><b>Instant reply</b>Text and email</li>
+        <li><b>Team alerted</b>Right person, right away</li>
+        <li><b>Booked</b>On the calendar</li>
+        <li><b>Job closed</b>Pipeline updated</li>
+        <li><b>Review asked</b>Automatically</li>
+        <li><b>Referrals</b>And repeat work</li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="crm-features" class="light">
+    <div class="wrap stick">
+      <div class="side">
+        <div class="rv">
+          <span class="eyebrow">What’s inside</span>
+          <h2>Everything a smarter service business <em class="it">runs on.</em></h2>
+        </div>
+        <figure class="ph has-img img-phone rv d1">
+          <svg class="art" aria-hidden="true"><use href="#sc"/></svg>
+          <svg class="i ico" aria-hidden="true"><use href="#i-phone"/></svg>
+        </figure>
+      </div>
+      <ul class="flist">
+        <li class="rv"><span class="ic"><svg class="i"><use href="#i-form"/></svg></span><div><h3>Funnels, forms, and surveys</h3><p>Landing pages and forms that capture every lead and drop it straight into your CRM.</p></div></li>
+        <li class="rv"><span class="ic"><svg class="i"><use href="#i-team"/></svg></span><div><h3>Unlimited contacts</h3><p>Every lead and customer in one database, with no cap on how many.</p></div></li>
+        <li class="rv"><span class="ic"><svg class="i"><use href="#i-pipe"/></svg></span><div><h3>Sales pipeline</h3><p>See where every job stands, from new lead through won or lost.</p></div></li>
+        <li class="rv"><span class="ic"><svg class="i"><use href="#i-call"/></svg></span><div><h3>Missed call text back</h3><p>Miss a call and the caller gets a text in seconds, so a missed call doesn’t become a lost job.</p></div></li>
+        <li class="rv"><span class="ic"><svg class="i"><use href="#i-chat"/></svg></span><div><h3>SMS marketing</h3><p>Two-way texting in one shared inbox, plus text campaigns to your list.</p></div></li>
+        <li class="rv"><span class="ic"><svg class="i"><use href="#i-auto"/></svg></span><div><h3>Email marketing</h3><p>Campaigns and follow-up sequences that run whether you’re free or not.</p></div></li>
+        <li class="rv"><span class="ic"><svg class="i"><use href="#i-cal"/></svg></span><div><h3>Social media planner</h3><p>Plan and schedule your posts from the same place you run everything else.</p></div></li>
+        <li class="rv"><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><div><h3>Online booking</h3><p>Customers book themselves, with confirmations and reminders built in.</p></div></li>
+        <li class="rv"><span class="ic"><svg class="i"><use href="#i-laptop"/></svg></span><div><h3>Courses</h3><p>Host training for your customers or your own team.</p></div></li>
+        <li class="rv"><span class="ic"><svg class="i"><use href="#i-chart"/></svg></span><div><h3>Reporting</h3><p>Lead sources, pipeline movement, and follow-up activity in one view.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="fly-sec">
+    <div class="wrap split">
+      <div>
+        <div class="head rv" style="margin-bottom:34px">
+          <span class="eyebrow">Built in</span>
+          <h2>The Ascend Revenue <em class="it">Flywheel™</em></h2>
+          <p class="lede">A CRM should do more than store contacts. Four automations we build in, each one feeding the next, because the goal isn’t just organization. It’s revenue.</p>
+        </div>
+        <ul class="flylist" id="ascFlyList">
+          <li class="on"><span class="k">Capture</span><b>24/7 AI Employee</b><span>Never miss another opportunity.</span></li>
+          <li><span class="k">Reactivate</span><b>Database Reactivation</b><span>Turn old leads back into conversations.</span></li>
+          <li><span class="k">Build trust</span><b>Automatic Reviews</b><span>More 5-star reviews, automatically.</span></li>
+          <li><span class="k">Multiply</span><b>Referral Growth</b><span>Happy customers bring your next customers.</span></li>
+        </ul>
+      </div>
+      <div class="flywheel rv" aria-hidden="true">
+        <div class="fly-topo"></div>
+        <svg viewBox="0 0 440 440">
+          <defs><linearGradient id="flyG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#10D9CF"/><stop offset="1" stop-color="#448DE5"/></linearGradient></defs>
+          <circle class="ticks" cx="220" cy="220" r="198" fill="none" stroke="rgba(150,175,255,.22)" stroke-width="1" stroke-dasharray="1.5 8.86"/>
+          <circle cx="220" cy="220" r="170" fill="none" stroke="rgba(150,175,255,.14)" stroke-width="2"/>
+          <circle class="trail" data-t="96" cx="220" cy="220" r="170" fill="none" stroke="#448DE5" stroke-opacity=".22" stroke-width="10" stroke-linecap="round"/>
+          <circle class="trail" data-t="64" cx="220" cy="220" r="170" fill="none" stroke="url(#ascG)" stroke-opacity=".55" stroke-width="4" stroke-linecap="round"/>
+          <circle class="trail" data-t="30" cx="220" cy="220" r="170" fill="none" stroke="#10D9CF" stroke-width="3" stroke-linecap="round" filter="url(#ascGlow)"/>
+          <g class="fnode on" transform="translate(220 50)"><circle class="pulse" r="24"/><circle class="disc" r="24"/><use href="#i-chat" x="-11" y="-11" width="22" height="22"/><text x="0" y="-38" text-anchor="middle">CAPTURE</text></g>
+          <g class="fnode" transform="translate(390 220)"><circle class="pulse" r="24"/><circle class="disc" r="24"/><use href="#i-loop" x="-11" y="-11" width="22" height="22"/><text x="0" y="-36" text-anchor="middle">REACTIVATE</text></g>
+          <g class="fnode" transform="translate(220 390)"><circle class="pulse" r="24"/><circle class="disc" r="24"/><use href="#i-star" x="-11" y="-11" width="22" height="22"/><text x="0" y="48" text-anchor="middle">BUILD TRUST</text></g>
+          <g class="fnode" transform="translate(50 220)"><circle class="pulse" r="24"/><circle class="disc" r="24"/><use href="#i-team" x="-11" y="-11" width="22" height="22"/><text x="0" y="-36" text-anchor="middle">MULTIPLY</text></g>
+          <circle class="fdot" cx="220" cy="50" r="7" fill="#fff" stroke="#10D9CF" stroke-width="3" filter="url(#ascGlow)"/>
+        </svg>
+        <div class="hub"><div class="hin"><span class="hk">Capture</span><span class="hv">24/7</span><span class="hc">every lead answered</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow">Why switch</span><h2>One connected system <em class="it">instead of five apps.</em></h2></div>
+      <div class="vs">
+        <div class="old rv"><h3 class="muted">The old way</h3><div class="scatter" role="list"><span role="listitem">Leads in one app</span><span role="listitem">Texting in another</span><span role="listitem">Scheduling somewhere else</span><span role="listitem">Reviews when someone remembers</span><span role="listitem">No idea what’s working</span></div></div>
+        <div class="new rv d1"><h3>With Ascend CRM</h3><ul class="neat ticks"><li>Every lead in one place</li><li>Every conversation in one inbox</li><li>Booking and reminders built in</li><li>Review requests after every job</li><li>Reporting from lead source to revenue</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="light white">
+    <div class="wrap">
+      <div class="head rv"><span class="eyebrow">Questions</span><h2>CRM FAQ</h2></div>
+      <div class="faq">
+        <details><summary>What does the CRM cost?</summary><p>CRM pricing is custom to your business, and we go over it on your free strategy call. You get full access to every CRM feature, and if we build your website too, hosting is included in your CRM plan.</p></details>
+        <details><summary>Can I bring my existing contacts and leads?</summary><p>Yes. Contacts are unlimited, and we help you bring your current list over so reactivation campaigns can start right away.</p></details>
+        <details><summary>How long does setup take?</summary><p>It depends on what you need. We map out your setup and timeline together on the strategy call.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-sec">
+    <div class="mtn" data-scene="crm" aria-hidden="true"></div>
+    <div class="wrap cta-in rv"><span class="eyebrow">Your next step</span><h2>Stop losing leads. <em class="it">Start running smarter.</em></h2><p class="lede">If you’re tired of missed calls, follow-up that slips, and tools that don’t talk to each other, let’s talk. One call is all it takes to see what Ascend could do for your business.</p><ol class="cta-steps"><li><span class="n">1</span><div><b>We look at your setup</b><span>How leads come in today, and what happens next.</span></div></li><li><span class="n">2</span><div><b>We find the leaks</b><span>Where leads and jobs are slipping through the cracks.</span></div></li><li><span class="n">3</span><div><b>You get a clear plan</b><span>The exact systems that fit, and how we’d build them.</span></div></li></ol><div class="actions"><a class="btn btn-primary" href="/book-strategy-call">Book your free strategy call <span class="arr">→</span></a></div><div class="cta-meta"><span>Free</span><span>45 minutes</span><span>On Zoom with Josh</span><span>No pressure, no sales pitch</span></div></div>
+  </section>
+</main>
+
+<!-- ===== FOOTER (Ascend Sites: footer block) ===== -->
+<footer class="asc-foot">
+  <div class="wrap">
+    <div class="big" aria-hidden="true">Ascend <em>higher.</em></div>
+    <div class="cols">
+      <div><img src="/assets/img/logo.webp" alt="Ascend CRM" width="144" height="28"><p>Growth partners for service-based businesses. Websites, Meta ads, and the Ascend CRM, from a dedicated team led by Joshua Munoz.</p></div>
+      <div><h4>Services</h4><ul><li><a href="/crm">Ascend CRM</a></li><li><a href="/meta-ads">Meta Ads</a></li><li><a href="/websites">Website Creation</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="/about">About</a></li><li><a href="/book-strategy-call">Book a call</a></li><li><a href="https://login.ascendcrm.io">Client login</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li>support@ascendcrm.io</li><li>+1 480-565-8544</li></ul></div>
+    </div>
+    <div class="legal"><span>© 2026 Ascend CRM. All rights reserved.</span><span>Privacy · Terms</span></div>
+  </div>
+</footer>
+</div>
+
+<div class="ai-chat" id="aiChat">
+  <div class="ai-panel" id="aiPanel" hidden>
+    <div class="ai-h"><b>Ascend assistant</b><span>Usually replies in seconds</span></div>
+    <p class="ai-b">Hi there. Want help figuring out which service fits your business, or ready to book a free strategy call with Josh?</p>
+    <a class="btn btn-primary" href="/book-strategy-call">Book a free strategy call</a>
+    <span class="tbd-note">Preview. The live site connects Ascend’s own AI chat here.</span>
+  </div>
+  <button type="button" class="ai-btn" id="aiBtn" aria-expanded="false" aria-controls="aiPanel" aria-label="Chat with Ascend"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg></button>
+</div>
+
+<script src="/assets/js/site.js"></script>
+</body>
+</html>

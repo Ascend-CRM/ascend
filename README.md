@@ -1,77 +1,63 @@
-[README.md](https://github.com/user-attachments/files/33089319/README.md)
-# Ascend CRM — Website
+# Ascend CRM website, first round
 
-Static marketing site for Ascend CRM. No build step, no dependencies — plain HTML, inline styles, and one small runtime file.
-
-## Deploying to Vercel
-
-1. Push this folder to a GitHub repository (it should be the **repository root**).
-2. In Vercel: **Add New… → Project → Import** the repo.
-3. Framework Preset: **Other**. Leave Build Command empty. Output Directory: leave empty (root).
-4. Deploy.
-
-`vercel.json` turns on `cleanUrls`, so `/about.html` is served at `/about`.
+Static site, plain HTML, CSS and JS. No build step and nothing to install.
+Built from the approved concept (version 89, Nov 17 2026).
 
 ## Pages
 
-| URL | File | Title |
-| --- | --- | --- |
-| `/` | `index.html` | Home |
-| `/about` | `about.html` | About — Joshua Munoz |
-| `/services` | `services.html` | Services overview |
-| `/database-reactivation-system` | `database-reactivation-system.html` | Database Reactivation System |
-| `/5-star-review-system` | `5-star-review-system.html` | 5-Star Review System |
-| `/ai-employee` | `ai-employee.html` | 24/7 AI Employee |
-| `/automated-referral-system` | `automated-referral-system.html` | Automated Referral System |
-| `/meta-ads` | `meta-ads.html` | Meta Ads |
-| `/full-crm-service` | `full-crm-service.html` | Full CRM Service |
-| `/contact` | `contact.html` | Contact |
-| `/book-strategy-call` | `book-strategy-call.html` | Book Your Free Strategy Call |
+| URL | File |
+|---|---|
+| `/` | `index.html` |
+| `/crm` | `crm/index.html` |
+| `/meta-ads` | `meta-ads/index.html` |
+| `/websites` | `websites/index.html` |
+| `/about` | `about/index.html` |
+| `/book-strategy-call` | `book-strategy-call/index.html` |
 
-## Redirects
+Shared files live in `assets/`: one stylesheet (`assets/css/site.css`), one script
+(`assets/js/site.js`) and the images (`assets/img/`). Each page sets
+`<body data-page="...">` so the script knows which page it's on.
 
-Old paths from the previous site are 301'd in `vercel.json`:
+Every "Book a free strategy call" button goes to `/book-strategy-call`.
+That page embeds the same calendar as the current site: **Marketing Strategy
+Call with Josh** (calendar `VGJzlLm3xgHXMFZXvs69`), with Ascend's
+`form_embed.js` loaded for auto height and a backup "Open Josh's calendar" link
+under it.
 
-- `/revenue-revival` → `/database-reactivation-system`
-- `/reputation-accelerator` → `/5-star-review-system`
-- `/referral-growth-system` → `/automated-referral-system`
-- `/call-booking-page` → `/book-strategy-call`
-- `/home` → `/`
+## Putting it on Vercel
 
-## Structure
+1. Put everything in this folder at the root of the GitHub repo Vercel deploys
+   from (or run `npx vercel` from inside this folder).
+2. In the Vercel project: Framework Preset **Other**, no build command, output
+   directory left as the root.
+3. `vercel.json` turns on clean URLs (`/crm`, not `/crm/index.html`) and
+   redirects old links (`/schedule`, the previous site's pages) to the new ones.
 
-```
-├── index.html               # one file per page, self-contained
-├── …
-├── assets/                  # images, logo, photos
-├── support.js               # small client runtime (required — do not remove)
-├── vercel.json              # clean URLs, redirects, cache headers
-├── robots.txt
-└── sitemap.xml
-```
+Links and images use root paths (`/crm`, `/assets/...`), so double-clicking
+a file on your computer won't show the styles. To preview locally, run
+`npx serve` inside this folder and open the address it prints.
 
-## Domain
+## Before it goes live
 
-All canonical URLs, `og:url`, and the sitemap point at **https://www.ascendcrm.io**. If you deploy to a different domain, find-and-replace that string across the HTML files, `robots.txt`, and `sitemap.xml`.
+- **Chat bubble:** bottom-right bubble is a simple stand-in that only offers the
+  booking button. Swap in Ascend's own chat widget code before `</body>` and
+  delete the `<div class="ai-chat">` block.
+- **Footer:** "Privacy · Terms" are plain text with no pages yet.
+- **Canonical tags** point at `https://www.ascendcrm.io/...` (the live domain).
+- **Old pages:** `vercel.json` redirects the old site's URLs (`/services`, `/contact`,
+  `/full-crm-service`, `/ai-employee`, `/database-reactivation-system`,
+  `/5-star-review-system`, `/automated-referral-system`) to the closest new page.
+  Remove a redirect if that page gets rebuilt.
+- **Photo credit:** the landscaping before/after photos are CC BY 2.0 and need
+  the credit line under the sliders on the Home page. Keep it while those
+  photos are used.
+- **Sample work:** the before/after sliders and the HVAC sites on the Websites
+  page are real licensed photos, not Ascend clients. Swap in real client shots
+  (with their OK) when you have them. A "Recent builds" gallery can go back on
+  the Websites page at that point.
 
-## Editing
+All photos are licensed (Unsplash License, CC BY 2.0 or public domain), and
+none are AI-made. Sabayo has the full list of photo sources.
 
-- **Copy and styles** live inline in each page's HTML — edit directly.
-- **Repeated lists** (client logos, industries, service accordion) live in the `<script>` block at the bottom of each page.
-- **Header, footer, and mobile menu** markup is duplicated per page. A change to nav or footer needs to be applied to all 11 files.
-- **Images**: drop into `assets/` and reference as `/assets/filename.png`.
-- **Favicon**: `assets/ascend-mark.png`.
-- **Contact email**: `support@ascendcrm.io`.
-
-## Tracking & widgets
-
-Present on every page (in `<head>`):
-
-- **Meta Pixel** — ID `2479741895804719`
-- **LeadConnector chat widget** — widget ID `6aa0445f6818e7d73577d5cc`
-
-## Third-party embeds
-
-- Booking calendar (`book-strategy-call.html`) — iframe from `link.ascendcrm.io`
-- Hero and service videos — Vimeo players
-- Testimonial videos — YouTube thumbnails linking out
+Internal preview notes from the concept are hidden on this build by
+`class="hide-tbd"` on each page's `<body>`.
