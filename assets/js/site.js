@@ -511,3 +511,49 @@
       new IntersectionObserver(function(es,o){es.forEach(function(e){if(!e.isIntersecting)return;o.disconnect();lps.forEach(function(l,i){setTimeout(function(){l.classList.add("lit");},200+i*640);});setTimeout(function(){lps[lps.length-1].classList.add("live");},200+lps.length*640+250);});},{threshold:.3}).observe(lpw);}
   }
 })();
+
+
+/* ===== Cookie choice, UTM hand-off and optional tracking (Dec 2026) =====
+   Nothing optional loads until the visitor presses Accept.
+   To add a tracking script later, push its loader into OPTIONAL below. */
+(function(){
+  var KEY="asc-consent", UKEY="asc-utm";
+  var OPTIONAL=[
+    /* function(){ ...Ascend External Tracking snippet goes here... } */
+  ];
+  function get(k,store){try{return (store||localStorage).getItem(k);}catch(e){return null;}}
+  function set(k,v,store){try{(store||localStorage).setItem(k,v);}catch(e){}}
+  function del(k,store){try{(store||localStorage).removeItem(k);}catch(e){}}
+  var TAGS=["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","fbclid"];
+  function urlTags(){
+    var q=new URLSearchParams(location.search), o={};
+    TAGS.forEach(function(t){var v=q.get(t); if(v) o[t]=v;});
+    return o;
+  }
+  var loaded=false;
+  function grant(){
+    var now=urlTags();
+    if(Object.keys(now).length) set(UKEY,JSON.stringify(now),sessionStorage);
+    if(!loaded){loaded=true; OPTIONAL.forEach(function(f){try{f();}catch(e){}});}
+  }
+  /* pass campaign tags to the booking calendar so a booked call keeps its source */
+  function tagBooking(){
+    var f=document.getElementById("VGJzlLm3xgHXMFZXvs69_booking"); if(!f) return;
+    var tags=urlTags();
+    if(get(KEY)==="granted"){var s=get(UKEY,sessionStorage); if(s){try{var o=JSON.parse(s); for(var k in o) if(!tags[k]) tags[k]=o[k];}catch(e){}}}
+    if(!Object.keys(tags).length) return;
+    var u=new URL(f.getAttribute("src"));
+    for(var t in tags) u.searchParams.set(t,tags[t]);
+    f.setAttribute("src",u.toString());
+  }
+  var bar=document.createElement("div");
+  bar.className="ck"; bar.setAttribute("role","dialog"); bar.setAttribute("aria-label","Cookie choice"); bar.hidden=true;
+  bar.innerHTML='<p>We use cookies to see which pages and ads bring people to us. The site works the same either way. <a href="/privacy">Privacy Policy</a></p><div class="ck-b"><button type="button" class="ck-no">Decline</button><button type="button" class="ck-yes">Accept</button></div>';
+  document.body.appendChild(bar);
+  bar.querySelector(".ck-yes").addEventListener("click",function(){set(KEY,"granted"); bar.hidden=true; grant();});
+  bar.querySelector(".ck-no").addEventListener("click",function(){set(KEY,"denied"); del(UKEY,sessionStorage); bar.hidden=true;});
+  [].slice.call(document.querySelectorAll(".cookie-open")).forEach(function(b){b.addEventListener("click",function(){bar.hidden=false; bar.querySelector(".ck-yes").focus();});});
+  var choice=get(KEY);
+  if(choice==="granted") grant(); else if(choice!=="denied") bar.hidden=false;
+  tagBooking();
+})();

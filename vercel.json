@@ -15,7 +15,10 @@
     { "source": "/automated-referral-system", "destination": "/crm", "permanent": false },
     { "source": "/revenue-revival", "destination": "/crm", "permanent": false },
     { "source": "/reputation-accelerator", "destination": "/crm", "permanent": false },
-    { "source": "/referral-growth-system", "destination": "/crm", "permanent": false }
+    { "source": "/referral-growth-system", "destination": "/crm", "permanent": false },
+    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
+    { "source": "/terms-of-service", "destination": "/terms", "permanent": true },
+    { "source": "/terms-and-conditions", "destination": "/terms", "permanent": true }
   ],
   "headers": [
     {
