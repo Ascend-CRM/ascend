@@ -97,6 +97,7 @@
 .asc .img-joshstudio{--img:url(/assets/img/josh-studio.webp);background-position:50% 20%}
 .asc .img-workshop{--img:url(/assets/img/team-workshop.webp)}
 .asc .img-marcus{--img:url(/assets/img/marcus.webp);background-position:50% 30%}
+.asc .img-kian{--img:url(/assets/img/kian.webp);background-position:50% 30%}
 .asc .img-sabayo{--img:url(/assets/img/sabayo.webp);background-position:50% 30%}
 .asc .img-ws2{--img:url(/assets/img/workshop-2.webp)}
 .asc .img-ws3{--img:url(/assets/img/workshop-3.webp)}
@@ -1188,13 +1189,17 @@ body.hide-tbd .asc .tbd-mini{display:none}
 .asc .rules b{font-size:clamp(22px,2.6vw,32px);letter-spacing:-.03em;color:#fff;line-height:1.15}
 .asc .rules span{color:#BAC2E8;font-size:17px}
 @media (max-width:760px){.asc .rules li{grid-template-columns:64px 1fr;gap:8px 16px}.asc .rules .no{font-size:44px;grid-row:span 2}.asc .rules .no{grid-column:1}.asc .rules span:not(.no){grid-column:2}}
-.asc .team{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.asc .team{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .asc .member .ph{aspect-ratio:4/5;border-radius:24px;margin-bottom:18px}
 .asc .member .ph .ini{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:84px;color:rgba(200,225,255,.85);z-index:1}
 .asc .member b{font-size:20px;display:block;color:#fff}
 .asc .member span{color:var(--teal);font-size:14.5px;font-weight:600}
 .asc .member p{color:var(--muted);font-size:14.5px;margin-top:8px}
-@media (max-width:860px){.asc .team{grid-template-columns:1fr 1fr}}
+.asc .member .member-cta{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:14.5px;font-weight:600;color:var(--teal);text-decoration:none}
+.asc .member .member-cta:hover .arr{transform:translateX(3px)}
+.asc .member .member-cta .arr{transition:transform .2s}
+.asc .light .member .member-cta{color:#155EEF}
+@media (max-width:1000px){.asc .team{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.asc .team{grid-template-columns:1fr}.asc .member .ph{aspect-ratio:1/1}}
 
 /* schedule */
