@@ -1195,10 +1195,6 @@ body.hide-tbd .asc .tbd-mini{display:none}
 .asc .member b{font-size:20px;display:block;color:#fff}
 .asc .member span{color:var(--teal);font-size:14.5px;font-weight:600}
 .asc .member p{color:var(--muted);font-size:14.5px;margin-top:8px}
-.asc .member .member-cta{display:inline-flex;align-items:center;gap:6px;margin-top:12px;font-size:14.5px;font-weight:600;color:var(--teal);text-decoration:none}
-.asc .member .member-cta:hover .arr{transform:translateX(3px)}
-.asc .member .member-cta .arr{transition:transform .2s}
-.asc .light .member .member-cta{color:#155EEF}
 @media (max-width:1000px){.asc .team{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.asc .team{grid-template-columns:1fr}.asc .member .ph{aspect-ratio:1/1}}
 
