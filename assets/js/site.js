@@ -409,10 +409,17 @@
     var sc=document.createElement("script"); sc.src="https://links.ascendcrm.io/js/form_embed.js"; sc.async=true; document.body.appendChild(sc);
   })();
 
-  /* AI chat preview */
-  var aiB=document.getElementById("aiBtn"), aiP=document.getElementById("aiPanel");
-  aiB.addEventListener("click",function(){aiP.hidden=!aiP.hidden; aiB.setAttribute("aria-expanded",String(!aiP.hidden));});
-  aiP.addEventListener("click",function(e){if(e.target.closest("a")){aiP.hidden=true;aiB.setAttribute("aria-expanded","false");}});
+  /* Ascend's AI chat (Ascend CRM widget "Ascend Website"). It is part of the service, so it loads for everyone;
+     the widget itself waits for a scroll, tap or keypress before it fetches anything. Not inside the booking iframe. */
+  (function(){
+    var framed; try{framed=window.self!==window.top;}catch(e){framed=true;}
+    if(framed||document.querySelector('script[data-widget-id="69e004390c3ae5a2a8b0c617"]')) return;
+    var w=document.createElement("script");
+    w.src="https://widgets.leadconnectorhq.com/loader.js";
+    w.setAttribute("data-resources-url","https://widgets.leadconnectorhq.com/chat-widget/loader.js");
+    w.setAttribute("data-widget-id","69e004390c3ae5a2a8b0c617");
+    w.async=true; document.body.appendChild(w);
+  })();
 
   document.querySelectorAll(".asc-nav nav a").forEach(function(a){if(a.dataset.v===current){a.classList.add("on");a.setAttribute("aria-current","page");}});
   requestAnimationFrame(function(){paint();onScroll();});

@@ -39,9 +39,9 @@ a file on your computer won't show the styles. To preview locally, run
 
 ## Before it goes live
 
-- **Chat bubble:** bottom-right bubble is a simple stand-in that only offers the
-  booking button. Swap in Ascend's own chat widget code before `</body>` and
-  delete the `<div class="ai-chat">` block.
+- **Chat bubble:** Ascend CRM chat widget "Ascend Website" (id 69e004390c3ae5a2a8b0c617),
+  answered by the "Ascend Website Assistant" Conversation AI agent. Loaded once from
+  `assets/js/site.js`; change its look and wording in the CRM, not here.
 - **Footer:** "Privacy · Terms" are plain text with no pages yet.
 - **Canonical tags** point at `https://www.ascendcrm.io/...` (the live domain).
 - **Old pages:** `vercel.json` redirects the old site's URLs (`/services`, `/contact`,
