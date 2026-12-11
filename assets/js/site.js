@@ -414,8 +414,8 @@
   (function(){
     var framed; try{framed=window.self!==window.top;}catch(e){framed=true;}
     if(framed||document.querySelector('script[data-widget-id="69e004390c3ae5a2a8b0c617"]')) return;
-    /* Fresh start: a refresh, an ended chat, or 30 quiet minutes opens a new chat window. Only the visible
-       conversation is cleared, so the visitor stays the same contact and the team keeps the full history. */
+    /* Fresh start: a refresh, an ended chat, or 30 quiet minutes opens a brand new chat, so the AI starts
+       over too. Moving between pages keeps the chat going. The team still sees every past chat in the CRM. */
     (function(){
       var K="zlTrQLccZQCG6gwymwbo_69e004390c3ae5a2a8b0c617_lead-connecter-live-widget-message-data", L="asc-chat-last", now=Date.now();
       try{
@@ -424,7 +424,7 @@
           var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];
           var reload=nav?nav.type==="reload":(performance.navigation&&performance.navigation.type===1);
           var last=+localStorage.getItem(L)||0;
-          if(reload||o.chatEndedDueToInactivity||now-last>18e5){ delete o.conversationId; o.chatEndedDueToInactivity=false; localStorage.setItem(K,JSON.stringify(o)); }
+          if(reload||o.chatEndedDueToInactivity||now-last>18e5){ localStorage.removeItem(K); try{sessionStorage.removeItem("zlTrQLccZQCG6gwymwbo_69e004390c3ae5a2a8b0c617_request_token");}catch(e){} }
         }
         localStorage.setItem(L,String(now));
         var mark=function(){ try{localStorage.setItem(L,String(Date.now()));}catch(e){} };
