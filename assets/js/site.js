@@ -526,7 +526,15 @@
 (function(){
   var KEY="asc-consent", UKEY="asc-utm";
   var OPTIONAL=[
-    /* function(){ ...Ascend External Tracking snippet goes here... } */
+    /* Microsoft Clarity, project "Ascend CRM website" on support@ascendcrm.io */
+    function(){
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window,document,"clarity","script","zr67zf34fj");
+    }
+    /* ...Ascend External Tracking snippet can go here... */
   ];
   function get(k,store){try{return (store||localStorage).getItem(k);}catch(e){return null;}}
   function set(k,v,store){try{(store||localStorage).setItem(k,v);}catch(e){}}
