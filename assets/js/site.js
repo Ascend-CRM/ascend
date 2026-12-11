@@ -419,6 +419,35 @@
     w.setAttribute("data-resources-url","https://widgets.leadconnectorhq.com/chat-widget/loader.js");
     w.setAttribute("data-widget-id","69e004390c3ae5a2a8b0c617");
     w.async=true; document.body.appendChild(w);
+    /* The widget lives in shadow DOM, so site CSS can't reach it. Give the typing box dark text
+       (it inherits the theme's white text on a white field) and soften the "Powered by" strip. */
+    var CW_CSS={
+      "CHAT-WIDGET":".lc_text-widget--agency-branding{background:transparent!important}.lc_text-widget--agency-branding,.lc_text-widget--agency-branding-inner{color:#A3ACD6!important}.lc_text-widget--agency-branding a{color:#10D9CF!important}",
+      "CHAT-INPUT":"ion-textarea{--color:#07092E!important;--placeholder-color:#5D6594!important;--placeholder-opacity:1!important}.native-textarea{color:#07092E!important;caret-color:#155EEF}"
+    };
+    var sheets={};
+    function add(root,tag){
+      if(!root) return;
+      try{
+        var sh=sheets[tag]; if(!sh){ sh=new CSSStyleSheet(); sh.replaceSync(CW_CSS[tag]); sheets[tag]=sh; }
+        if(root.adoptedStyleSheets.indexOf(sh)<0) root.adoptedStyleSheets=root.adoptedStyleSheets.concat([sh]);
+      }catch(e){
+        if(root.querySelector("style[data-asc]")) return;
+        var st=document.createElement("style"); st.setAttribute("data-asc",""); st.textContent=CW_CSS[tag]; root.appendChild(st);
+      }
+    }
+    function dress(root){
+      if(!root) return;
+      root.querySelectorAll("*").forEach(function(el){
+        if(!el.shadowRoot) return;
+        if(CW_CSS[el.tagName]) add(el.shadowRoot,el.tagName);
+        dress(el.shadowRoot);
+      });
+    }
+    function sweep(){ var cw=document.querySelector("chat-widget"); if(cw&&cw.shadowRoot){ add(cw.shadowRoot,"CHAT-WIDGET"); dress(cw.shadowRoot);} }
+    var n=0, t=setInterval(function(){ sweep(); if(++n>120) clearInterval(t); },500);
+    var last=0; function soon(){ var now=Date.now(); if(now-last<800) return; last=now; setTimeout(sweep,400); setTimeout(sweep,1500); }
+    ["click","keydown","touchstart","scroll"].forEach(function(ev){ document.addEventListener(ev,soon,{passive:true}); });
   })();
 
   document.querySelectorAll(".asc-nav nav a").forEach(function(a){if(a.dataset.v===current){a.classList.add("on");a.setAttribute("aria-current","page");}});
