@@ -414,6 +414,24 @@
   (function(){
     var framed; try{framed=window.self!==window.top;}catch(e){framed=true;}
     if(framed||document.querySelector('script[data-widget-id="69e004390c3ae5a2a8b0c617"]')) return;
+    /* Fresh start: a refresh, an ended chat, or 30 quiet minutes opens a new chat window. Only the visible
+       conversation is cleared, so the visitor stays the same contact and the team keeps the full history. */
+    (function(){
+      var K="zlTrQLccZQCG6gwymwbo_69e004390c3ae5a2a8b0c617_lead-connecter-live-widget-message-data", L="asc-chat-last", now=Date.now();
+      try{
+        var raw=localStorage.getItem(K), o=raw&&JSON.parse(raw);
+        if(o&&o.conversationId){
+          var nav=performance.getEntriesByType&&performance.getEntriesByType("navigation")[0];
+          var reload=nav?nav.type==="reload":(performance.navigation&&performance.navigation.type===1);
+          var last=+localStorage.getItem(L)||0;
+          if(reload||o.chatEndedDueToInactivity||now-last>18e5){ delete o.conversationId; o.chatEndedDueToInactivity=false; localStorage.setItem(K,JSON.stringify(o)); }
+        }
+        localStorage.setItem(L,String(now));
+        var mark=function(){ try{localStorage.setItem(L,String(Date.now()));}catch(e){} };
+        document.addEventListener("visibilitychange",mark); window.addEventListener("pagehide",mark);
+        setInterval(function(){ if(!document.hidden) mark(); },60000);
+      }catch(e){}
+    })();
     var w=document.createElement("script");
     w.src="https://widgets.leadconnectorhq.com/loader.js";
     w.setAttribute("data-resources-url","https://widgets.leadconnectorhq.com/chat-widget/loader.js");
