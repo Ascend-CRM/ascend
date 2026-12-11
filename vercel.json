@@ -3,35 +3,117 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
-    { "source": "/schedule", "destination": "/book-strategy-call", "permanent": true },
-    { "source": "/call-booking-page", "destination": "/book-strategy-call", "permanent": true },
-    { "source": "/contact", "destination": "/book-strategy-call", "permanent": true },
-    { "source": "/home", "destination": "/", "permanent": true },
-    { "source": "/services", "destination": "/", "permanent": true },
-    { "source": "/full-crm-service", "destination": "/crm", "permanent": true },
-    { "source": "/ai-employee", "destination": "/crm", "permanent": true },
-    { "source": "/database-reactivation-system", "destination": "/crm", "permanent": true },
-    { "source": "/5-star-review-system", "destination": "/crm", "permanent": true },
-    { "source": "/automated-referral-system", "destination": "/crm", "permanent": true },
-    { "source": "/revenue-revival", "destination": "/crm", "permanent": true },
-    { "source": "/reputation-accelerator", "destination": "/crm", "permanent": true },
-    { "source": "/referral-growth-system", "destination": "/crm", "permanent": true },
-    { "source": "/privacy-policy", "destination": "/privacy", "permanent": true },
-    { "source": "/terms-of-service", "destination": "/terms", "permanent": true },
-    { "source": "/terms-and-conditions", "destination": "/terms", "permanent": true }
+    {
+      "source": "/schedule",
+      "destination": "/book-strategy-call",
+      "permanent": true
+    },
+    {
+      "source": "/call-booking-page",
+      "destination": "/book-strategy-call",
+      "permanent": true
+    },
+    {
+      "source": "/contact",
+      "destination": "/book-strategy-call",
+      "permanent": true
+    },
+    {
+      "source": "/home",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/services",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/full-crm-service",
+      "destination": "/crm",
+      "permanent": true
+    },
+    {
+      "source": "/ai-employee",
+      "destination": "/crm",
+      "permanent": true
+    },
+    {
+      "source": "/database-reactivation-system",
+      "destination": "/crm",
+      "permanent": true
+    },
+    {
+      "source": "/5-star-review-system",
+      "destination": "/crm",
+      "permanent": true
+    },
+    {
+      "source": "/automated-referral-system",
+      "destination": "/crm",
+      "permanent": true
+    },
+    {
+      "source": "/revenue-revival",
+      "destination": "/crm",
+      "permanent": true
+    },
+    {
+      "source": "/reputation-accelerator",
+      "destination": "/crm",
+      "permanent": true
+    },
+    {
+      "source": "/referral-growth-system",
+      "destination": "/crm",
+      "permanent": true
+    },
+    {
+      "source": "/privacy-policy",
+      "destination": "/privacy",
+      "permanent": true
+    },
+    {
+      "source": "/terms-of-service",
+      "destination": "/terms",
+      "permanent": true
+    },
+    {
+      "source": "/terms-and-conditions",
+      "destination": "/terms",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/assets/(.*)",
       "headers": [
-        { "key": "Cache-Control", "value": "public, max-age=86400" }
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400"
+        }
+      ]
+    },
+    {
+      "source": "/assets/(js|css)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
       ]
     },
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     }
   ]

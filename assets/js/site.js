@@ -441,7 +441,7 @@
        (it inherits the theme's white text on a white field) and soften the "Powered by" strip. */
     var CW_CSS={
       "CHAT-WIDGET":".lc_text-widget--agency-branding{background:transparent!important}.lc_text-widget--agency-branding,.lc_text-widget--agency-branding-inner{color:#A3ACD6!important}.lc_text-widget--agency-branding a{color:#10D9CF!important}",
-      "CHAT-INPUT":"ion-textarea{--color:#07092E!important;--placeholder-color:#5D6594!important;--placeholder-opacity:1!important}.native-textarea{color:#07092E!important;caret-color:#155EEF}"
+      "CHAT-INPUT":"ion-textarea{--color:#07092E!important;--placeholder-color:#5D6594!important;--placeholder-opacity:1!important}.native-textarea,textarea{color:#07092E!important;-webkit-text-fill-color:#07092E!important;opacity:1!important;caret-color:#155EEF}.native-textarea::placeholder,textarea::placeholder{color:#5D6594!important;-webkit-text-fill-color:#5D6594!important;opacity:1!important}"
     };
     /* Side-tab dock: the corner bubble becomes a slim "Talk to Ascend" tab and the chat opens as a
        full-height panel on the right (a sheet from the bottom on phones). */
@@ -517,7 +517,9 @@
     function sweep(){ var cw=document.querySelector("chat-widget"); if(cw&&cw.shadowRoot){ add(cw.shadowRoot,"CHAT-WIDGET"); dress(cw.shadowRoot);} }
     var n=0, t=setInterval(function(){ sweep(); if(++n>120) clearInterval(t); },500);
     var last=0; function soon(){ var now=Date.now(); if(now-last<800) return; last=now; setTimeout(sweep,400); setTimeout(sweep,1500); }
-    ["click","keydown","touchstart","scroll"].forEach(function(ev){ document.addEventListener(ev,soon,{passive:true}); });
+    ["click","keydown","touchstart","scroll","focusin","input"].forEach(function(ev){ document.addEventListener(ev,soon,{passive:true}); });
+    /* The widget can rebuild its parts (on a phone, or for a new chat), so keep dressing them while the chat is open. */
+    setInterval(function(){ if(wasOpen) sweep(); },1500);
   })();
 
   document.querySelectorAll(".asc-nav nav a").forEach(function(a){if(a.dataset.v===current){a.classList.add("on");a.setAttribute("aria-current","page");}});
