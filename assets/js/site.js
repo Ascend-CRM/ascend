@@ -425,6 +425,58 @@
       "CHAT-WIDGET":".lc_text-widget--agency-branding{background:transparent!important}.lc_text-widget--agency-branding,.lc_text-widget--agency-branding-inner{color:#A3ACD6!important}.lc_text-widget--agency-branding a{color:#10D9CF!important}",
       "CHAT-INPUT":"ion-textarea{--color:#07092E!important;--placeholder-color:#5D6594!important;--placeholder-opacity:1!important}.native-textarea{color:#07092E!important;caret-color:#155EEF}"
     };
+    /* Side-tab dock: the corner bubble becomes a slim "Talk to Ascend" tab and the chat opens as a
+       full-height panel on the right (a sheet from the bottom on phones). */
+    var topo=location.origin+"/assets/img/topo/"+(reduce?"side.svg":"side-rip.svg");
+    var ease="cubic-bezier(.2,.7,.2,1)";
+    CW_CSS["CHAT-WIDGET"]+=
+      "#lc_text-widget--btn,#lc_text-widget>chat-message,.lc_text-widget_prompt,.lc_text-widget--prompt{display:none!important}"+
+      "#lc_text-widget{top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(420px,100vw)!important;height:100%!important;max-height:none!important;transform:translateX(104%);transition:transform .5s "+ease+";pointer-events:none}"+
+      "#lc_text-widget.lc_text-widget--active{transform:none;pointer-events:auto}"+
+      "#lc_text-widget--box{display:flex!important;flex-direction:column!important;width:100%!important;height:100%!important;max-height:none!important;margin:0!important;border-radius:0!important;border-left:1px solid rgba(150,175,255,.18)!important;box-shadow:-30px 0 70px rgba(3,5,30,.6)!important;"+
+        "background:radial-gradient(120% 60% at 100% 0%,rgba(16,217,207,.10),transparent 60%),linear-gradient(180deg,#0B0F45 0%,#07092E 100%)!important;position:relative!important;overflow:hidden!important}"+
+      "#lc_text-widget--box::before{content:'';position:absolute;inset:-6% -40% -6% auto;width:150%;background:url("+topo+") center/cover no-repeat;opacity:.22;pointer-events:none;transform:rotate(-7deg);-webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.65) 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.65) 55%,transparent 100%)}"+
+      "#lc_text-widget--box>*{position:relative;z-index:1}"+
+      "chat-pane{flex:1 1 auto!important;height:auto!important;min-height:0!important;background:transparent!important}"+
+      ".lc_text-widget--header-wrapper,.lc_text-widget_heading--root{background:transparent!important}"+
+      ".lc_text-widget--header-wrapper{border-bottom:1px solid rgba(150,175,255,.14)}"+
+      "@media (max-width:700px){#lc_text-widget{width:100vw!important;transform:translateY(104%)}#lc_text-widget.lc_text-widget--active{transform:none}#lc_text-widget--box{border-left:0!important}}"+
+      "@media (prefers-reduced-motion:reduce){#lc_text-widget{transition:none!important}}";
+    CW_CSS["CHAT-PANE"]="chat-conversation,chat-input{background:transparent!important}";
+    CW_CSS["CHAT-CONVERSATION"]="ion-content{--background:transparent!important;background:transparent!important}ion-list{background:transparent!important}";
+    CW_CSS["CHAT-INPUT"]+=".input-container{background:transparent!important}";
+
+    var tab=document.createElement("button");
+    tab.type="button"; tab.className="asc-dock-tab"; tab.setAttribute("aria-expanded","false");
+    tab.setAttribute("aria-label","Talk to Ascend: open the chat");
+    tab.innerHTML='<span class="asc-dock-dot" aria-hidden="true"></span><span class="asc-dock-label">Talk to Ascend</span>';
+    var scrim=document.createElement("div"); scrim.className="asc-dock-scrim"; scrim.setAttribute("aria-hidden","true");
+    document.body.appendChild(scrim); document.body.appendChild(tab);
+    function api(){ return window.leadConnector&&window.leadConnector.chatWidget; }
+    function setOpen(on){
+      document.documentElement.classList.toggle("asc-dock-open",on);
+      tab.setAttribute("aria-expanded",on?"true":"false");
+      if(!on&&wasOpen) tab.focus({preventScroll:true});
+      wasOpen=on;
+    }
+    var wasOpen=false;
+    tab.addEventListener("click",function(){
+      var tries=0;
+      (function go(){
+        var a=api();
+        if(a&&a.isLoaded&&a.isLoaded()!==false){ sweep(); a.openWidget(); setOpen(true); setTimeout(sweep,300); return; }
+        if(++tries<60) setTimeout(go,150);
+      })();
+    });
+    function shut(){ var a=api(); if(a) a.closeWidget(); setOpen(false); }
+    scrim.addEventListener("click",shut);
+    document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&wasOpen) shut(); });
+    (function watch(){
+      var cw=document.querySelector("chat-widget");
+      if(!cw){ setTimeout(watch,400); return; }
+      new MutationObserver(function(){ var on=cw.getAttribute("data-active")==="true"; if(on!==wasOpen) setOpen(on); }).observe(cw,{attributes:true,attributeFilter:["data-active"]});
+    })();
+
     var sheets={};
     function add(root,tag){
       if(!root) return;
