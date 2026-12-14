@@ -635,6 +635,16 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
       })(window,document,"clarity","script","zr67zf34fj");
     }
+    ,
+    /* Google Analytics 4, Google tag GTM-MRXQPDSG, property "Ascend CRM website" on support@ascendcrm.io */
+    function(){
+      window.dataLayer=window.dataLayer||[];
+      window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};
+      window.gtag("js",new Date());
+      var t=document.createElement("script");t.async=true;
+      t.src="https://www.googletagmanager.com/gtm.js?id=GTM-MRXQPDSG";
+      document.head.appendChild(t);
+    }
     /* ...Ascend External Tracking snippet can go here... */
   ];
   function get(k,store){try{return (store||localStorage).getItem(k);}catch(e){return null;}}
